@@ -47,5 +47,5 @@
  * 3. When an asynchronous operation requires filesystem or certain system-level operations, Node.js uses the libuv Thread Pool to perform those operations without blocking the main JavaScript thread.
  * 4. The libuv Thread Pool has 4 workers by default. These workers can execute certain operations simultaneously which we can extend also.
  * 5. Not every asynchronous operation requires the Thread Pool. Network I/O operations, including many database queries, generally rely on operating-system asynchronous I/O mechanisms instead.
-6. JavaScript execution on the main Node.js thread is single-threaded by default. Synchronous code executes directly, whereas asynchronous callbacks execute when their respective operations are ready and the Event Loop can process them. 
+* 6. JavaScript execution on the main Node.js thread is single-threaded by default. Synchronous code executes directly, whereas asynchronous callbacks execute when their respective operations are ready and the Event Loop can process them. 
  */
