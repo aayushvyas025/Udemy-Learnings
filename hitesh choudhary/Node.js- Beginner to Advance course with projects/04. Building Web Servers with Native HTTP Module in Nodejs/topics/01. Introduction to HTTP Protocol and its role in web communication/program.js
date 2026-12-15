@@ -12,7 +12,7 @@
  * ? Understand with Client-Server Architecture Example 
  *   ________________________                                          ___________________________   Server Behind the scene 
  *  | Client (Web-browser/  |   Request Website by typing in browser   |      Server             |   operations perform:
- *  | mobile-apps atc.)     | -------------------------------------->  |(Which functionality     |  - First it's authenticate use
+ *  | mobile-apps atc.)     | -------------------------------------->  |(Which functionality     |  - First it's do authentication
  *  |_______________________|  Server Responses after processing       | is to manage & serve the|  - Second it's do authorization
  *                              requesting data.                       | data after processing   |  - Third it's do validation 
  *                                                                     | to requested data by    |  - Fourth it's do processing 
