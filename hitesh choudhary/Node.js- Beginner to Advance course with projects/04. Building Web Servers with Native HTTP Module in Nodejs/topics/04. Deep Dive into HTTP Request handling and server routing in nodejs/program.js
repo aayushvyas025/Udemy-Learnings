@@ -49,10 +49,26 @@
  *  Headers like Content-Type and Content-length can appear in both requests (like POST or PUT) and responses whenever a message includes a body. They describe the size and format of the actual payload being formatted.
  *
  * ? What is Request Body ?
- *
- *
- *
- *
+ * - The body of a request is that part contains the user(client) sends information the request is transferring. The body of an HTTP request contains any information being submitted to the web server, such as username and password, or any other data entered into the form. 
+ * 
+ * - An HTTP Request body is the optional payload section of an HTTP request which sent by a client to a server. While the request line and headers contain meta data request, the body holds a actual content you want the server to process, save or update.  
+ * 
+ * Anatomy of an HTTP Request: 
+ *  Client Request ---> POST: /api/users/:id  
+ *  Hosting --->  http://www.example.com  
+ * 
+ *  Requested Headers: {
+ *     Content-Type:'application/json',
+ *    Content-Length:47,
+ *    Authorization: Bearer ias122344jj11111
+ *    }
+ *    
+ *  Requested Body: {
+ *    "name": "Alex",
+ *    "email": "alex@example.com"
+ *    }
+ *  
+ *  body we needed to store user information in database
  *
  *
  *   ___________                                                          ___________
@@ -60,6 +76,38 @@
  *  |browser   | ---------------------------------------------------->   |          |
  *  |__________| <----------------------------------------------------   |__________|
  *                                                          Response
+ * 
+ *  Requested Headers: {
+ *   "name": "Alex",
+ *    "email": "alex@example.com"
+ *   }
+ * 
+ *  Request Body: {
+ *      "name": "Alex",
+ *    "email": "alex@example.com" 
+ *     "password":'********'
+ *  }
  *
- *
+ * ? Common HTTP Methods and Body Usage: 
+ *  Method  |   Carries a Body ?  | Typical Use Case       
+ * _________|_____________________|_________________________________________________________________
+ *  POST    | Yes                 | Creating a new resources (e.g. user registration, submitting a form) 
+ * _________|_____________________|_____________________________________________________________________ 
+ *  PUT     | Yes                 | Replacing an entire existing resources with new data               
+ * _________|_____________________|_____________________________________________________________________ 
+ * PATCH    | Yes                 | Partially updating specific fields with existing resources           
+ * _________|_____________________|_____________________________________________________________________ 
+ * DELETE   | Optional            | Usually identifies the target via URL parameters, though a body is allowed. 
+ * _________|_____________________|___________________________________________________________________________
+ * GET      |  No                 | Retrieving data. Sending a body with GET is discouraged and ignored or rejected 
+ * _________|_____________________|__by many__servers___and_proxies__________________________________________
+ * 
+ * ? Common Data Formats (Content-Type) 
+ *  When sending a body, the client uses the `Content-Type` header to tell the server how to parse the incoming bytes. 
+ *  
+ *  - JSON (application/json): The standard format for modern REST APIs (e.g. {"key":"value"}). 
+ *  - Form URL-Encoded (application/x-www-form-urlencoded): Key-value pairs separated by & commonly used by standard HTML Forms (e.g name=Alex&role=admin). 
+ *  - Multipart Form Data (multipart/form-data): Splits the body into multiple sections using boundary strings; used when uploading binary files alongside text fields. 
+ *  - Plain Text/XML (text/plain, application/xml): Used for raw strings or legacy enterprise APIs. 
+ *   
  */
