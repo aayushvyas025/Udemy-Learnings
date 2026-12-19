@@ -109,5 +109,25 @@
  *  - Form URL-Encoded (application/x-www-form-urlencoded): Key-value pairs separated by & commonly used by standard HTML Forms (e.g name=Alex&role=admin). 
  *  - Multipart Form Data (multipart/form-data): Splits the body into multiple sections using boundary strings; used when uploading binary files alongside text fields. 
  *  - Plain Text/XML (text/plain, application/xml): Used for raw strings or legacy enterprise APIs. 
+ * 
+ * ? What is URL    
+ * A URL (Uniform Resource Locator) is the web address used to find and access a specific resource like a webpage, image, PDF, or API endpoint - internet, along how to retrieve it. 
+ * 
+ *  Anatomy of URL 
+ *  Take a typical example: https://example.com 
+ *  
+ * - Scheme (protocol): https:// - tells the browser how to fetch the resource (usually http or https, though schemes like mailto: or ftp: exist too). 
+ * - Authority (subdomain, domain, optional port): shop.example.co.in:443 - identifies the host server (DNS resolves the domain to an IP address) and optional port (80 for HTTP and 443 for HTTPS are normally hidden).   
+ * -  Path: '/items/shoes' - specific file, route, and directory on that server. 
+ * - Query string/parameter: `?color=black` - passes extra key-value pair data (filters, search terms, and tracking flags). 
+ * - Fragment (#anchor): #reviews - jumps to section inside the loaded document; browser keep this client-side instead of sending it to the server.   
+ * 
+ *                             |------> path 
+ *  https://www.youtube.com/videos?dowload=backend&technology=nodejs
+ * _______|____|___________|----  |-----------------> query parameters 
+ *   |       |      |          |
+ *  scheme   |      |----->  naked domain or Apex domain
+ *           |---> sub-domain                  
+ *            
  *   
  */
